@@ -55,6 +55,7 @@ services:
     restart: unless-stopped
     environment:
       DOMAIN: ${DOMAIN}
+      TUNNEL_DOMAIN: ${TUNNEL_DOMAIN:-tunnel.invalid}
     ports:
       # Port 80 bisa diganti lewat HTTP_PORT di .env bila sudah dipakai layanan lain.
       # HTTPS tetap jalan: sertifikat diverifikasi lewat port 443 (TLS-ALPN).

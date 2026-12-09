@@ -1,11 +1,9 @@
-# Caddy otomatis mengurus sertifikat HTTPS (Let's Encrypt) untuk domain ini.
-# HTTPS wajib agar aplikasi bisa di-install dan notifikasi push berjalan.
-{$DOMAIN} {
+# Konfigurasi bersama untuk semua alamat FoodSave
+(foodsave) {
 	root * /var/www/html/public
 	encode zstd gzip
 
 	header {
-		Strict-Transport-Security "max-age=31536000"
 		X-Content-Type-Options "nosniff"
 		Referrer-Policy "strict-origin-when-cross-origin"
 		-Server
@@ -20,4 +18,15 @@
 
 	php_fastcgi app:9000
 	file_server
+}
+
+# 1) Akses langsung: Caddy mengurus sertifikat HTTPS (Let's Encrypt) untuk DOMAIN
+{$DOMAIN} {
+	import foodsave
+}
+
+# 2) Akses lewat Cloudflare Tunnel: HTTPS diurus Cloudflare,
+#    tunnel meneruskan ke http://localhost:HTTP_PORT
+http://{$TUNNEL_DOMAIN} {
+	import foodsave
 }
