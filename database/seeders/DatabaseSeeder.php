@@ -15,7 +15,7 @@ class DatabaseSeeder extends Seeder
     public function run(): void
     {
         // Produksi (server): hanya buat akun admin dari .env, tanpa data contoh
-        if (app()->environment('production')) {
+        if (app()->environment('production') && ! config('foodsave.seed_demo')) {
             $this->seedProductionAdmin();
 
             return;
