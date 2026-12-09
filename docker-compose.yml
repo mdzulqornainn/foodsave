@@ -56,9 +56,11 @@ services:
     environment:
       DOMAIN: ${DOMAIN}
     ports:
-      - "80:80"
-      - "443:443"
-      - "443:443/udp"
+      # Port 80 bisa diganti lewat HTTP_PORT di .env bila sudah dipakai layanan lain.
+      # HTTPS tetap jalan: sertifikat diverifikasi lewat port 443 (TLS-ALPN).
+      - "${HTTP_PORT:-80}:80"
+      - "${HTTPS_PORT:-443}:443"
+      - "${HTTPS_PORT:-443}:443/udp"
     volumes:
       - caddy-data:/data
       - caddy-config:/config
