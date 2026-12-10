@@ -8,7 +8,7 @@ use App\Http\Controllers\PushSubscriptionController;
 use App\Http\Controllers\ReminderController;
 use Illuminate\Support\Facades\Route;
 
-Route::redirect('/', '/login');
+Route::get('/', fn () => redirect(auth()->check() ? '/dashboard' : '/login'));
 
 Route::middleware('guest')->group(function () {
     Route::get('/login', [AuthController::class, 'showLogin'])->name('login');
