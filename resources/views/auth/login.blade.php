@@ -11,7 +11,7 @@
 </head>
 <body class="flex min-h-screen items-center justify-center bg-gradient-to-b from-[#fdeccb] to-[#fde0a0] p-4 font-sans">
     <form method="POST" action="{{ route('login.post') }}"
-          class="flex w-full max-w-md flex-col rounded-3xl bg-gradient-to-b from-[#fff0d6] to-[#feeac4] px-6 py-10 shadow-card sm:min-h-[560px] sm:px-12">
+          class="flex w-full max-w-md flex-col rounded-3xl bg-gradient-to-b from-[#fff0d6] to-[#feeac4] px-6 py-10 shadow-[-4px_-4px_12px_rgba(255,255,255,.6),8px_10px_10px_rgba(120,100,60,.45)] sm:min-h-[560px] sm:px-12">
         @csrf
         <div class="text-center">
             <h1 class="text-4xl font-semibold tracking-tight text-[#2f2a24] sm:text-5xl">FoodSave</h1>
@@ -39,9 +39,9 @@
         </div>
 
         <div class="mt-10 text-center sm:mt-auto">
-            <p class="mb-3 text-sm underline">Belum punya akun? <a href="{{ route('register') }}" class="text-red-600">Daftar disini</a></p>
+            <p class="mb-3 text-sm">Belum punya akun? <a href="{{ route('register') }}" class="underline underline-offset-2 hover:text-brand-orange">Daftar disini</a></p>
             <button type="submit"
-                    class="h-10 w-full max-w-xs rounded-full bg-brand-orange font-mono text-lg font-bold tracking-wide text-white shadow-btn transition hover:bg-[#ee9200] active:translate-y-0.5">
+                    class="h-10 w-full max-w-xs rounded-full bg-[#f99a00] text-lg font-bold tracking-wide text-white transition hover:bg-[#ee9200] active:translate-y-0.5">
                 Login
             </button>
         </div>
