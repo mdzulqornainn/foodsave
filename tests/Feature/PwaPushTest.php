@@ -40,6 +40,8 @@ class PwaPushTest extends TestCase
         Food::factory()->create(['user_id' => $user->id, 'status' => 'tersimpan', 'notify' => true, 'name' => 'Susu', 'expiry_date' => now()->addDay()]);
         Food::factory()->create(['user_id' => $user->id, 'status' => 'tersimpan', 'notify' => false, 'name' => 'Diam', 'expiry_date' => now()->addDay()]);
         Food::factory()->create(['user_id' => $user->id, 'status' => 'tersimpan', 'notify' => true, 'name' => 'Jauh', 'expiry_date' => now()->addDays(10)]);
+        Food::factory()->create(['user_id' => $user->id, 'status' => 'tersimpan', 'notify' => true, 'name' => 'Roti', 'expiry_date' => now()->addDays(3)]);
+        Food::factory()->create(['user_id' => $user->id, 'status' => 'tersimpan', 'notify' => true, 'name' => 'Lusa', 'expiry_date' => now()->addDays(2)]);
 
         $sent = [];
         $this->mock(PushNotifier::class)->shouldReceive('send')->andReturnUsing(function ($u, $title, $body) use (&$sent) {
@@ -50,8 +52,14 @@ class PwaPushTest extends TestCase
         $this->artisan('foodsave:kirim-pengingat')->assertSuccessful();
 
         $mine = array_values(array_filter($sent, fn ($s) => $s[0] === $user->id));
-        $this->assertCount(1, $mine);
-        $this->assertSame('1 makanan segera kadaluwarsa', $mine[0][1]);
-        $this->assertStringContainsString('Susu', $mine[0][2]);
+        $titles = array_column($mine, 1);
+        sort($titles);
+        // Hanya H-1 dan H-3; H-2, notify=false, dan yang masih jauh tidak dikirim
+        $this->assertSame(['H-1: 1 makanan kadaluwarsa besok', 'H-3: 1 makanan kadaluwarsa 3 hari lagi'], $titles);
+        $bodies = implode(' ', array_column($mine, 2));
+        $this->assertStringContainsString('Susu', $bodies);
+        $this->assertStringContainsString('Roti', $bodies);
+        $this->assertStringNotContainsString('Lusa', $bodies);
+        $this->assertStringNotContainsString('Diam', $bodies);
     }
 }
