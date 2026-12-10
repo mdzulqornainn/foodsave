@@ -5,6 +5,7 @@ document.addEventListener('click', (e) => {
     const opener = e.target.closest('[data-modal-open]');
     if (opener) {
         e.preventDefault();
+        if (opener.hasAttribute('data-modal-close')) opener.closest('dialog')?.close();
         document.getElementById(opener.dataset.modalOpen)?.showModal();
         return;
     }
@@ -19,6 +20,9 @@ document.addEventListener('click', (e) => {
         e.target.close();
     }
 });
+
+// Buka otomatis pop-up yang ditandai (mis. ada error validasi)
+document.querySelectorAll('dialog[data-auto-open]').forEach((d) => d.showModal());
 
 /* ---------- Konfirmasi hapus (komponen <x-confirm-delete>) ---------- */
 document.addEventListener('click', (e) => {

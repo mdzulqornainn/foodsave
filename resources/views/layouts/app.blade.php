@@ -28,8 +28,10 @@
         @endunless
 
         <div class="flex items-center gap-2 text-sm font-bold">
+            <button type="button" data-modal-open="profile-modal" class="flex items-center gap-2 rounded-full pr-2 transition hover:bg-cream-200" title="Lihat profil">
             <svg class="h-8 w-8" viewBox="0 0 24 24" fill="#555"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm0 4a3.5 3.5 0 1 1 0 7 3.5 3.5 0 0 1 0-7Zm0 14a8 8 0 0 1-6.2-2.96C7.2 15.2 9.5 14.5 12 14.5s4.8.7 6.2 2.54A8 8 0 0 1 12 20Z"/></svg>
             <span>{{ auth()->user()->name }}</span>
+            </button>
             <span class="h-5 w-px bg-neutral-700"></span>
             <form method="POST" action="{{ route('logout') }}">
                 @csrf
@@ -49,6 +51,7 @@
 </div>
 
 <x-confirm-delete />
+<x-profile-modal />
 @if (session('popup'))
     <x-alert-modal :message="session('popup')" open />
 @endif

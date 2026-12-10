@@ -36,6 +36,8 @@ Route::middleware('auth')->group(function () {
     Route::post('/push/unsubscribe', [PushSubscriptionController::class, 'destroy'])->name('push.unsubscribe');
     Route::post('/push/test', [PushSubscriptionController::class, 'test'])->name('push.test');
 
+    Route::put('/profil/password', [\App\Http\Controllers\ProfileController::class, 'updatePassword'])->name('profile.password');
+
     Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
 
     Route::middleware('admin')->prefix('admin')->name('admin.')->group(function () {
