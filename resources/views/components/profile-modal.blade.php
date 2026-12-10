@@ -16,7 +16,7 @@
         {!! $badge !!}
         <div>
             <h2 class="text-xl font-bold sm:text-2xl">Detail Pengguna</h2>
-            <p class="text-xs tracking-wide sm:text-sm">Masukkan rincian bahan atau persediaan makanan kos anda untuk menghindari basi dan mubazir</p>
+            <p class="text-xs tracking-wide sm:text-sm">Informasi akun anda yang terdaftar di FoodSave. Ganti password secara berkala agar akun tetap aman</p>
         </div>
     </div>
 
