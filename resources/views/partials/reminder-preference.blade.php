@@ -9,7 +9,7 @@
         </div>
         <form method="POST" action="{{ route('pengingat.preference') }}" class="flex items-center gap-4">
             @csrf @method('PATCH')
-            <span class="text-sm leading-tight">Aktifkan Pengingat<br>Setiap Jam 07.00 Pagi</span>
+            <span class="text-sm leading-tight">Aktifkan Pengingat H-3 &amp; H-1<br>Jam 07.00, 12.00 &amp; 18.00</span>
             <button type="submit" role="switch" aria-checked="{{ auth()->user()->reminder_enabled ? 'true' : 'false' }}" aria-label="Aktifkan pengingat"
                     class="relative h-8 w-14 rounded-full shadow-inner transition {{ auth()->user()->reminder_enabled ? 'bg-[#b5ec8a]' : 'bg-neutral-300' }}">
                 <span class="absolute top-1 h-6 w-6 rounded-full shadow transition-all {{ auth()->user()->reminder_enabled ? 'left-7 bg-[#3d6b1f]' : 'left-1 bg-white' }}"></span>

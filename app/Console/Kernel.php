@@ -12,8 +12,10 @@ class Kernel extends ConsoleKernel
      */
     protected function schedule(Schedule $schedule): void
     {
-        // Pengingat kadaluwarsa harian (jalankan: php artisan schedule:work)
-        $schedule->command('foodsave:kirim-pengingat')->dailyAt(config('webpush.daily_at'));
+        // Pengingat H-3 & H-1 kadaluwarsa (jalankan: php artisan schedule:work)
+        foreach (config('webpush.send_at') as $time) {
+            $schedule->command('foodsave:kirim-pengingat')->dailyAt($time);
+        }
     }
 
     /**

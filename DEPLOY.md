@@ -1,6 +1,6 @@
 # Deploy FoodSave ke VPS Azure dengan Docker
 
-Hasil akhir: FoodSave berjalan di `https://domainmu`. Sertifikat HTTPS dibuat otomatis, aplikasi bisa di-install, dan notifikasi pengingat jam 07.00 WIB terkirim.
+Hasil akhir: FoodSave berjalan di `https://domainmu`. Sertifikat HTTPS dibuat otomatis, aplikasi bisa di-install, dan notifikasi pengingat H-3 dan H-1 terkirim jam 07.00, 12.00 dan 18.00 WIB.
 
 Container yang berjalan:
 
@@ -8,7 +8,7 @@ Container yang berjalan:
 |-------------|------------------------------------------------------------------|
 | `web`       | Caddy: HTTPS otomatis (Let's Encrypt) dan file statis            |
 | `app`       | PHP-FPM: aplikasi Laravel, menjalankan migrasi saat start        |
-| `scheduler` | `php artisan schedule:work`: kirim notifikasi harian jam 07.00   |
+| `scheduler` | `php artisan schedule:work`: kirim notifikasi jam 07/12/18.00  |
 | `db`        | MySQL 8, datanya disimpan di volume `db-data`                    |
 
 ---

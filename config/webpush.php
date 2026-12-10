@@ -6,6 +6,6 @@ return [
     'subject' => env('VAPID_SUBJECT', 'mailto:admin@foodsave.test'),
     // Windows: PHP butuh lokasi openssl.cnf untuk membuat kunci enkripsi notifikasi
     'openssl_conf' => env('WEBPUSH_OPENSSL_CONF'),
-    // Jam pengiriman pengingat harian
-    'daily_at' => '07:00',
+    // Jam pengiriman pengingat (H-3 dan H-1 sebelum kadaluwarsa)
+    'send_at' => ['07:00', '12:00', '18:00'],
 ];
