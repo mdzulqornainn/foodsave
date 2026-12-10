@@ -24,6 +24,6 @@ class ProfileController extends Controller
 
         $request->user()->update(['password' => Hash::make($data['password'])]);
 
-        return back()->with('popup', 'Password Berhasil Diubah');
+        return redirect()->route($request->user()->is_admin ? 'admin.dashboard' : 'pengingat')->with('popup', 'Password Berhasil Diubah');
     }
 }

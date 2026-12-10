@@ -23,7 +23,7 @@ class ProfileTest extends TestCase
 
         $this->actingAs($user)->from('/pengingat')->put('/profil/password', [
             'current_password' => '12345678', 'password' => 'barubaru1', 'password_confirmation' => 'barubaru1',
-        ])->assertRedirect('/pengingat')->assertSessionHas('popup');
+        ])->assertRedirect(route('pengingat'))->assertSessionHas('popup');
 
         $this->assertTrue(Hash::check('barubaru1', $user->fresh()->password));
     }
